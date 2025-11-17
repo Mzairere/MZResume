@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melchizedek Zairere - Data Analyst & AI Enthusiast</title>
+    <style>
+        :root {
+            --beige: rgba(245, 240, 228, 0.9);
+            --light-grey: rgba(240, 240, 240, 0.9);
+            --dark-grey: #333;
+            --accent: #2c5e8c;
+            --light-accent: #4a7cab;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--beige), var(--light-grey));
+            color: var(--dark-grey);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--accent), var(--light-accent));
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-right: 30px;
+            object-fit: cover;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .header-content .title {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info i {
+            margin-right: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .social-link {
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            color: #ffeb3b;
+        }
+        
+        section {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        section:last-of-type {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-accent);
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: var(--dark-grey);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .skill {
+            background-color: var(--light-accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .achievement, .education, .employment, .reference {
+            margin-bottom: 20px;
+        }
+        
+        .date {
+            color: var(--light-accent);
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .employment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .employment-item {
+            background-color: rgba(240, 240, 240, 0.5);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .employment-item h3 {
+            color: var(--accent);
+        }
+        
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .reference-card {
+            background-color: rgba(240, 240, 240, 0.5);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            z-index: 100;
+        }
+        
+        .print-btn:hover {
+            background-color: var(--light-accent);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .project-card {
+            background-color: rgba(240, 240, 240, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .project-card h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 5px;
+            margin: 10px 0;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-style: italic;
+            overflow: hidden;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .education-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .education-item:last-child {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .employment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .social-links {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="cv-container">
+        <header>
+            <img src="mz (2).jpg" alt="Melchizedek Zairere" class="profile-img">
+            <div class="header-content">
+                <h1>Melchizedek Zairere</h1>
+                <div class="title">Data Analyst & AI Enthusiast</div>
+                <div class="contact-info">
+                    <div><i class="fas fa-map-marker-alt"></i> Taurama Valley</div>
+                    <div><i class="fas fa-phone"></i> 71452937 | 81829587</div>
+                    <div><i class="fas fa-envelope"></i> Zairere.Melchizedek92@gmail.com</div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61575666824267" class="social-link" target="_blank">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="https://github.com/Mzairere" class="social-link" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/melchizedek-zairere-136a9a1aa/" class="social-link" target="_blank">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </header>
+        
+        <section class="profile">
+            <h2>Profile</h2>
+            <p>I'm a Data Analyst and AI Enthusiast with hands-on coding experience in HTML, CSS, and JavaScript. I leverage artificial intelligence to solve modern challenges, streamline processes, and drive innovation across digital platforms.</p>
+        </section>
+        
+        <section class="skills">
+            <h2>Key Skills</h2>
+            <div class="skills-container">
+                <span class="skill">HTML</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">System Implementation</span>
+                <span class="skill">Database Management</span>
+                <span class="skill">CSS</span>
+                <span class="skill">Responsive Design</span>
+                <span class="skill">Visual Basic</span>
+                <span class="skill">Vlook up/Xlook up</span>
+                <span class="skill">Web Scraping</span>
+                <span class="skill">Communication</span>
+                <span class="skill">Problem Solving</span>
+                <span class="skill">Time Management</span>
+                <span class="skill">Negotiation</span>
+                <span class="skill">Critical Thinking</span>
+                <span class="skill">Attention to detail</span>
+                <span class="skill">Teamwork</span>
+                <span class="skill">Data analysis</span>
+                <span class="skill">Collaboration</span>
+                <span class="skill">Customer database</span>
+            </div>
+        </section>
+        
+        <section class="achievements">
+            <h2>Achievements</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Excel Tracking System</h3>
+                    <div class="date">Nasfund</div>
+                    <div class="project-image">
+                        <img src="1.jpg" alt="Excel Tracking System Image">
+                    </div>
+                    <p>Designed and deployed a dynamic Excel-based tracking system across Nasfund branches and service centres, enhancing data accuracy and reducing reporting turnaround time by 80%.</p>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Customer Tracker System</h3>
+                    <div class="date">Post PNG</div>
+                    <div class="project-image">
+                        <img src="2.jpg" alt="Customer Tracker System Image">
+                    </div>
+                    <p>Developed and implemented a customer dynamic Excel-based system at Post PNG, resulting in a 30% improvement in service efficiency. This enhancement contributed to a significant revenue increase, with Postal Letter Box revenue rising from PGK 3 million in 2023 to PGK 4.1 million in 2024.</p>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Key Tracking Database</h3>
+                    <div class="date">Post PNG</div>
+                    <div class="project-image">
+                        <img src="R.png" alt="Key Tracking Database Image">
+                    </div>
+                    <p>Led the investigation of untracked postal letter keys valued at millions of kinas and designed a comprehensive database in Excel to enhance key tracking and accountability at Post PNG.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="education">
+            <h2>Education History</h2>
+            <div class="education-item">
+                <h3>Diploma in Business Cyber-security</h3>
+                <div class="date">Datec Learning Centers, 2023 - 2025</div>
+            </div>
+            <div class="education-item">
+                <h3>Diploma Certificate in Business Computing</h3>
+                <div class="date">Kokopo Business College, 2016-2017</div>
+            </div>
+            <div class="education-item">
+                <h3>Diploma in Information Technology</h3>    
+                <div class="date">International Training Institute, 2012-2013</div>
+            </div>
+        </section>
+        
+        <section class="additional-training">
+            <h2>Additional Training</h2>
+            <div class="skills-container">
+                <span class="skill">Reinsurance & Technical Accounting (AROM GRIPS Ltd 2025)</span>
+                <span class="skill">AI Summit (ITI 2025)</span>
+                <span class="skill">Effective Leadership (HP Life 2024)</span>
+                <span class="skill">Data Science & Analytics (HP Life 2024)</span>
+                <span class="skill">Cybersecurity Awareness (HP Life 2024)</span>
+                <span class="skill">Digital Business Skills (HP Life 2024)</span>
+                <span class="skill">IT for Business Success (HP Life 2024)</span>
+                <span class="skill">Risk Management Fundamentals (PROTECHT 2024)</span>
+                <span class="skill">Cybersecurity Awareness (Knowb4 2024)</span>
+                <span class="skill">Microsoft Excel Level 1 (NP ICT 2023)</span>
+                <span class="skill">MYOB Account Right Advanced (Lhands 2022)</span>
+                <span class="skill">Personal and Security Training (Esselars 2019)</span>
+            </div>
+        </section>
+        
+        <section class="employment">
+            <h2>Employment History</h2>
+            <div class="employment-grid">
+                <div class="employment-item">
+                    <h3>Data Analyst/Frontend Developer</h3>
+                    <div class="date">Nasfund Head Office, June 2025 - Present</div>
+                    <ul>
+                        <li>Data Visualization</li>
+                        <li>Data Cleaning</li>
+                        <li>Data Integrity</li>
+                        <li>Data Security</li>
+                        <li>Data analysis</li>
+                        <li>Data Mining</li>
+                        <li>Data Collation</li>
+                        <li>Reporting</li>
+                        <li>Collaboration</li>
+                        <li>Trend Analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="employment-item">
+                    <h3>Data Analyst</h3>
+                    <div class="date">Capital Insurance Group, July 2024 - Present</div>
+                    <ul>
+                        <li>Data Visualization</li>
+                        <li>Data Cleaning</li>
+                        <li>Adaptability</li>
+                        <li>Data Integrity</li>
+                        <li>Data analysis</li>
+                        <li>Data Collation</li>
+                        <li>Reporting</li>
+                        <li>Collaboration</li>
+                        <li>Trend Analysis</li>
+                        <li>Ethical Standards</li>
+                        <li>Risk Profile Assessment</li>
+                        <li>Forecasting</li>
+                    </ul>
+                </div>
+                
+                <div class="employment-item">
+                    <h3>PLB Officer</h3>
+                    <div class="date">POST PNG Head Office, Oct 2022 - July 2024</div>
+                    <ul>
+                        <li>Customer service</li>
+                        <li>Reporting</li>
+                        <li>Sales Support</li>
+                        <li>Sale Analysis</li>
+                        <li>Compliance</li>
+                        <li>Purchase Order</li>
+                        <li>Documentation</li>
+                        <li>Adaptability</li>
+                        <li>Database Management</li>
+                        <li>Data Integrity</li>
+                        <li>Data Security</li>
+                        <li>Data analysis</li>
+                        <li>Ethical Standards</li>
+                        <li>Collaboration</li>
+                        <li>Procurement</li>
+                        <li>Inventory</li>
+                        <li>Replenishment</li>
+                    </ul>
+                </div>
+                
+                <div class="employment-item">
+                    <h3>Buyer's Assistant</h3>
+                    <div class="date">Brian Bell Home Centre, Jan 2021 - Sep 2022</div>
+                    <ul>
+                        <li>Vendor communication</li>
+                        <li>Purchase Orders</li>
+                        <li>Inventory Management</li>
+                        <li>Order tracking</li>
+                        <li>Price negotiation</li>
+                        <li>Supplier performance evaluation</li>
+                        <li>Assisting Buyers</li>
+                        <li>Vendor Compliance</li>
+                        <li>Documentation</li>
+                        <li>Supplier sourcing</li>
+                        <li>Market research</li>
+                        <li>Communication</li>
+                        <li>Compliance and regulations</li>
+                        <li>Continuous Learning</li>
+                    </ul>
+                </div>
+                
+                <div class="employment-item">
+                    <h3>Insurance Sales Agent</h3>
+                    <div class="date">Bima Insurance (MilvikPNG), Jun 2018 - Oct 2018</div>
+                    <ul>
+                        <li>Accessing client insurance needs</li>
+                        <li>Provide information to clients</li>
+                        <li>Quoting and Pricing</li>
+                        <li>Selling Insurance</li>
+                        <li>Maintain client relationship</li>
+                        <li>Claim assistance</li>
+                        <li>Achieving sales target</li>
+                        <li>Compliance and record keeping</li>
+                    </ul>
+                </div>
+                
+                <div class="employment-item">
+                    <h3>Client Service Officer (Part-Time)</h3>
+                    <div class="date">NASFUND, Bialla, Dec 2017 - Jan 2018</div>
+                    <ul>
+                        <li>Client support</li>
+                        <li>Understanding client needs</li>
+                        <li>Problem resolution</li>
+                        <li>Providing information</li>
+                        <li>Processing request</li>
+                        <li>Maintaining records</li>
+                        <li>Client relationship management</li>
+                        <li>Feedback collection</li>
+                        <li>Compliance</li>
+                        <li>Escalation handling</li>
+                        <li>Client retention</li>
+                        <li>Continuous learning and improvement</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="volunteering">
+            <h2>Volunteering</h2>
+            <h3>Team Secretary</h3>
+            <div class="date">Bialla Suaras Rugby Union Team, Jan 2021 - Present</div>
+            <ul>
+                <li>Perform administrative tasks</li>
+                <li>Coordinate club meetings</li>
+                <li>Manage team communications</li>
+            </ul>
+        </section>
+        
+        <section class="hobbies">
+            <h2>Hobbies and Interests</h2>
+            <div class="skills-container">
+                <span class="skill">Learning new things</span>
+                <span class="skill">Travelling</span>
+                <span class="skill">Socializing</span>
+                <span class="skill">Coding</span>
+            </div>
+        </section>
+        
+        <section class="references">
+            <h2>References - Available upon request</h2>
+        </section>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Print CV
+    </button>
+
+    <script>
+        // Add subtle animation to skill tags on hover
+        document.querySelectorAll('.skill').forEach(skill => {
+            skill.addEventListener('mouseover', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.transition = 'transform 0.2s ease';
+            });
+            
+            skill.addEventListener('mouseout', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Add fade-in animation to sections as they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(section);
+        });
+        
+        // Add click animation to project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
